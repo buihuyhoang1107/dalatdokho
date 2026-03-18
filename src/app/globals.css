@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand: Đặc Sản Nhà Đà Lạt */
+  --brand-50: #f2fbf7;
+  --brand-100: #dbf3ea;
+  --brand-200: #b7e7d6;
+  --brand-300: #86d5bd;
+  --brand-400: #4fbe9e;
+  --brand-500: #2aa884;
+  --brand-600: #1f876c;
+  --brand-700: #1b6c59;
+  --brand-800: #195748;
+  --brand-900: #16473b;
+
+  /* Accent (Đà Lạt berry/hoa) */
+  --accent-50: #fff2f6;
+  --accent-100: #ffe1ea;
+  --accent-200: #ffc0d2;
+  --accent-300: #ff8fb0;
+  --accent-400: #ff5f8f;
+  --accent-500: #ff2f6f;
+  --accent-600: #e61f5b;
+  --accent-700: #bf1648;
+  --accent-800: #991439;
+  --accent-900: #7d132f;
+
+  /* Neutrals */
+  --neutral-0: #ffffff;
+  --neutral-25: #fcfcfd;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1f2937;
+  --neutral-900: #0f172a;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #0ea5e9;
+
+  /* Surfaces */
+  --background: var(--neutral-0);
+  --foreground: var(--neutral-900);
+  --muted: var(--neutral-600);
+  --border: color-mix(in oklab, var(--neutral-300) 80%, transparent);
+  --surface: color-mix(in oklab, var(--neutral-0) 88%, var(--neutral-50));
+  --surface-2: color-mix(in oklab, var(--neutral-0) 78%, var(--neutral-100));
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.06);
+  --shadow-md: 0 10px 25px rgba(2, 6, 23, 0.08);
+  --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --dur-3: 360ms;
+}
+
+@theme inline {
+  /* Color tokens exposed to Tailwind */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Radius + shadow helpers */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1220;
+    --foreground: #f8fafc;
+    --muted: color-mix(in oklab, var(--neutral-200) 74%, transparent);
+    --border: color-mix(in oklab, var(--neutral-700) 70%, transparent);
+    --surface: color-mix(in oklab, #0b1220 78%, #0f172a);
+    --surface-2: color-mix(in oklab, #0b1220 66%, #111827);
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Better text rendering + consistent selection */
+* {
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand-400) 35%, transparent);
+}
